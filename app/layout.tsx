@@ -25,10 +25,48 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
-        {children}
-      </body>
+  style={{
+    backgroundImage: "url('/wallpaper.jpg')",
+    backgroundSize: "cover",
+    backgroundPosition: "center",
+    backgroundAttachment: "fixed",
+  }}
+  className="min-h-screen"
+>
+  <div className="flex min-h-screen bg-white/50 backdrop-blur-sm">
+
+    {/* Sidebar */}
+    <aside className="w-72 bg-gradient-to-b from-rose-600 to-pink-500 text-white p-8 shadow-2xl">
+      <h2 className="text-2xl font-bold mb-10 tracking-wide">
+        Justine Lea's Dashboard
+      </h2>
+
+      <nav className="space-y-3 text-sm font-medium">
+        <a href="/" className="block px-4 py-2 rounded-lg hover:bg-white/20 transition">
+          Home
+        </a>
+        <a href="/profile" className="block px-4 py-2 rounded-lg hover:bg-white/20 transition">
+          Profile
+        </a>
+        <a href="/daily-life" className="block px-4 py-2 rounded-lg hover:bg-white/20 transition">
+          Daily Life
+        </a>
+        <a href="/hobbies" className="block px-4 py-2 rounded-lg hover:bg-white/20 transition">
+          Hobbies
+        </a>
+        <a href="/interests" className="block px-4 py-2 rounded-lg hover:bg-white/20 transition">
+          Interests
+        </a>
+      </nav>
+    </aside>
+
+    {/* Main Content */}
+    <main className="flex-1 p-16">
+      {children}
+    </main>
+
+  </div>
+</body>
     </html>
   );
 }
